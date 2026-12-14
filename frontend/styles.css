@@ -376,6 +376,12 @@ input::placeholder { color: var(--muted) }
 .chartnote { border-top: 1px solid var(--line); padding: 12px 20px; display: flex; justify-content: space-between;
   gap: 4px 8px; align-items: center; flex-wrap: wrap; color: var(--muted); font-size: 11px; font-family: var(--mono) }
 .chart-zone { margin-left: auto }
+.data-credit, .provider-credit { color: var(--muted) }
+.data-credit { font-size: 12px; line-height: 1.45 }
+.provider-credit { text-decoration: underline; text-underline-offset: 2px }
+.provider-credit:hover { color: var(--ink) }
+.flow-credit, .holder-credit { margin-bottom: 8px }
+.share-credit { margin-top: 6px }
 
 .wallet-list { padding: 0 20px 12px }
 .wallet-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 0; min-height: 40px; font-size: 12px }
@@ -772,6 +778,3 @@ main.shell { display: flex; flex: 1; flex-direction: column }
   .token-sticky .intelligence-nav { min-block-size: 0 }
   .token-sticky .intelligence-nav a { min-block-size: 64px }
 }
-
-.data-credit { color: var(--muted); font-size: 12px; margin-block: 0 8px }
-.provider-credit { color: inherit; text-decoration: underline; text-underline-offset: 2px }

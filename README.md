@@ -27,7 +27,7 @@ Captured from the running release in Chromium using the offline fixture demo. Th
 
 CoinGecko on-chain data drives the product. The discovery scanner uses Solana pool discovery and completed pool OHLCV to identify unusual price and volume changes. The analysis backend joins token and pool metadata with token-level indexed trades, token-wide rolling volume and selected-pool USD candles. Holder Intelligence uses ranked holders and wallet trading and portfolio endpoints when the provider has coverage. Requests run server-side with paging, caching and pacing. Endpoint availability depends on the operator’s CoinGecko API access.
 
-CoinGecko market and on-chain data are credited near the displayed data. Share previews link to the provider and live-data PNG exports carry a source credit. [Powered by CoinGecko API](https://www.coingecko.com/en/api) · [API documentation](https://docs.coingecko.com/) · [Attribution guide](https://brand.coingecko.com/resources/attribution-guide)
+Discovery, Flow Intelligence, price and flow charts, and Holder Intelligence link to CoinGecko alongside the data. Share previews link to CoinGecko and live-data PNGs carry the source credit. Holder views and exports also credit Helius for Solana evidence. [Powered by CoinGecko API](https://www.coingecko.com/en/api) · [API documentation](https://docs.coingecko.com/) · [Attribution guide](https://brand.coingecko.com/resources/attribution-guide)
 
 ## How Solana is used
 

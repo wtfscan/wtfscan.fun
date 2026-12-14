@@ -60,7 +60,7 @@ test('Latest is separate, preserves the actual timeframe and age, and makes no A
   const latest = page.getByRole('region', { name: 'Latest Scans' });
   await expect(latest).toBeVisible();
   await expect(page.getByRole('region', { name: 'Trending' }).getByText('The activity feed is temporarily unavailable.')).toBeVisible();
-  const row = latest.getByRole('link');
+  const row = latest.locator('a.scan-row');
   await expect(row).toHaveAttribute('href', '/token/' + mint + '?window=1H&scan=' + encodeURIComponent('2026-12-06T11:40:00.000Z'));
   await expect(row).toContainText('5m ago');
   await expect(row).toContainText('Mcap*');

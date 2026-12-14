@@ -1,4 +1,4 @@
-import { DataAttribution } from './attribution.tsx';
+import { DataAttribution, holderSolanaCredit } from './attribution.tsx';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import type { HolderResponse } from '../supabase/functions/holder-intelligence/metrics.ts';
 import { request } from './api.ts';
@@ -92,7 +92,9 @@ export function HolderIntelligence({ data: response, busy: loading, refresh, sha
         <ShareIcon />Share Holder Intelligence
       </button>}
     </div>
-    <div className="data-credit"><DataAttribution /> · Solana evidence via Helius</div>
+    <div className="data-credit holder-credit">
+      <DataAttribution />{data && <> · {holderSolanaCredit}</>}
+    </div>
     <div className="panel holder-grid">
       <Metric label={metrics.organic.label} loading={loading}
         tip={'Positive trading or acquisition evidence can identify Organic holders. Unresolved holders may also be Organic.'

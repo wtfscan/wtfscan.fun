@@ -73,7 +73,7 @@ test('supports keyboard and scroll navigation without making provider requests',
   await page.keyboard.press('Tab');
   await expect(section.getByRole('button', { name: 'Share Holder Intelligence' })).toBeFocused();
   await page.keyboard.press('Tab');
-  await expect(section.getByRole('link', { name: 'CoinGecko API' })).toBeFocused();
+  await expect(section.getByRole('link', { name: 'Powered by CoinGecko API' })).toBeFocused();
   await page.keyboard.press('Tab');
   await expect(tip).toBeFocused();
   await expect(tip).toHaveCSS('cursor', 'help');

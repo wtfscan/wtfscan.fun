@@ -55,7 +55,7 @@ test('Latest Scans renders stored insight facts in the shared row and the homepa
   expect(trendingShape.slice(1)).toEqual(['scan-main', 'scan-side', 'feed-arrow']);
   await expect(page.locator('.try')).toHaveCount(0);
   await expect(page.getByText(/^Try /)).toHaveCount(0);
-  for (const copy of ['WTF happened to your coin?', "Know who's buying. Know who's dumping.", 'Built for Solana. Powered by CoinGecko API']) {
+  for (const copy of ['WTF happened to your coin?', "Know who's buying. Know who's dumping.", 'Built for Solana.']) {
     await expect(page.getByText(copy, { exact: true })).toBeVisible();
   }
   expect(providers).toEqual([]);

@@ -1,3 +1,4 @@
+import { coinGeckoCredit, holderSolanaCredit } from './attribution.tsx';
 import { localFixtures } from './api.ts';
 import type { FeedEvent, Job, JobChart, Metadata } from './api.ts';
 import { groupLabels, type TimelineGroup } from './cohort.tsx';
@@ -215,11 +216,12 @@ export async function renderShareCard(snapshot: ShareSnapshot | HolderShareSnaps
   text('holder' in snapshot && snapshot.valuation?.kind === 'fdv' ? 'FDV' : valuationLabel(snapshot.valuation), right, identityTop + 13, 16, muted, 500, 'right');
   numeric(amount(snapshot.valuation?.usd), right, identityTop + 40, 31, ink);
 
-  function footer(y: number, notes: string[]) {
+  function footer(y: number, notes: string[], secondaryCredit?: string) {
     rule(margin, y, right);
-    notes.forEach((note, index) => fitted(note, margin, y + 21 + index * 19, width - 208, 17, 14, muted, 500));
-    text('wtfscan.fun', right, y + 21, 21, ink, 600, 'right');
-    text(localFixtures ? 'Local test fixtures' : 'Powered by CoinGecko API', right, y + 43, 16, muted, 400, 'right');
+    notes.forEach((note, index) => fitted(note, margin, y + 21 + index * 19, width - 232, 17, 14, muted, 500));
+    text('wtfscan.fun', right, y + 17, 21, ink, 600, 'right');
+    text(localFixtures ? 'Local test fixtures' : coinGeckoCredit, right, y + 36, 16, muted, 400, 'right');
+    if (secondaryCredit && !localFixtures) text(secondaryCredit, right, y + 53, 14, muted, 400, 'right');
   }
 
   function drawHolder(snapshot: HolderShareSnapshot) {
@@ -307,7 +309,7 @@ export async function renderShareCard(snapshot: ShareSnapshot | HolderShareSnaps
       allocation?.partial && allocation.partial + ' incomplete portfolios',
       allocation?.omitted && allocation.omitted + ' unpriced positions omitted',
     ].filter(Boolean).join('  ·  ');
-    footer(616, [evidence, portfolioNote].filter(Boolean));
+    footer(612, [evidence, portfolioNote].filter(Boolean), holderSolanaCredit);
   }
 
   function drawFlow(snapshot: ShareSnapshot) {

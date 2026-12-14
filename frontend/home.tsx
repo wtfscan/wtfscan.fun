@@ -124,13 +124,16 @@ export function Home({ open }: { open: OpenToken }) {
       <h1 id="home-title">WTF happened to <span className="verdict">your coin?</span></h1>
       <p>Know who's buying. Know who's dumping.</p>
       <TokenSearch open={open} placement="home" />
-      <div className="powered">Built for Solana. <DataAttribution /></div>
+      <div className="powered">Built for Solana.</div>
     </section>
     <div className="home-columns">
       <LatestScans open={open} />
       <section className="panel feed-panel" aria-labelledby="feed-title">
         <div className="section-title">
-          <h2 id="feed-title">Trending</h2>
+          <div>
+            <h2 id="feed-title">Trending</h2>
+            <div className="data-credit"><DataAttribution /></div>
+          </div>
           <Options label="Activity filter" value={filter} options={filters} select={(next) => next !== filter && refresh(next)} periods />
         </div>
         <div aria-busy={loading}>
@@ -275,7 +278,12 @@ function LatestScans({ open }: { open: OpenToken }) {
   }
 
   return <section className="panel feed-panel latest-panel" aria-labelledby="latest-title">
-    <div className="section-title"><h2 id="latest-title">Latest Scans</h2></div>
+    <div className="section-title">
+      <div>
+        <h2 id="latest-title">Latest Scans</h2>
+        <div className="data-credit"><DataAttribution /></div>
+      </div>
+    </div>
     <div aria-busy={!analyses && !unavailable}>
       {analyses?.map(({ token, analyzedAt, window, changePercent, summary, snapshotId }) => {
         // Immutable snapshot ids keep older links valid after a newer scan of the same token.

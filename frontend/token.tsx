@@ -497,7 +497,7 @@ export function Token({ mint, window, event, select, resolve, saved }: {
     <IntelligenceNav active={activeIntelligence} setActive={setActiveIntelligence} />
     </div>
     <section id="flow-intelligence" className="intelligence-section" tabIndex={-1} aria-label="Flow Intelligence">
-    <div className="data-credit"><DataAttribution /></div>
+    <div className="data-credit flow-credit"><DataAttribution /></div>
     <div className="periodbar">
       <Options label={saved ? 'Analysis window (other windows scan live)' : 'Analysis window'} value={window} options={periods} select={chooseWindow} periods />
       <div className="period-actions">

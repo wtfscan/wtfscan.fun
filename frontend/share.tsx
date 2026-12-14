@@ -1,4 +1,4 @@
-import { DataAttribution } from './attribution.tsx';
+import { DataAttribution, holderSolanaCredit } from './attribution.tsx';
 import { useEffect, useRef, useState } from 'react';
 import { renderShareCard, type HolderShareSnapshot, type ShareSnapshot } from './share-card.ts';
 
@@ -102,7 +102,9 @@ export function ShareDialog({ snapshot, holderLoading, close }: { snapshot: Shar
           : <p role="status">{loading ? ready ? 'Generating PNG…' : 'Collecting holder data…'
             : modules[selected] + ' is unavailable for sharing.'}</p>}
     </div>
-    <div className="data-credit"><DataAttribution /></div>
+    {image && <div className="data-credit share-credit">
+      <DataAttribution />{selected === 'holder' && <> · {holderSolanaCredit}</>}
+    </div>}
     <div className="share-buttons">
       <button type="button" className="primary" onClick={copyImage} disabled={!image || !clipboardImage}><ShareIcon /> Copy image</button>
       <button type="button" className="outline" onClick={copyLink}>Copy link</button>
