@@ -1,0 +1,23 @@
+{
+  "compilerOptions": {
+    "target": "esnext",
+    "module": "nodenext",
+    "strict": true,
+    "allowImportingTsExtensions": true,
+    "noEmit": true,
+    "types": [
+      "node"
+    ]
+  },
+  "include": [
+    "scripts/**/*.ts",
+    "src/**/*.ts",
+    "supabase/functions/_shared/**/*.ts",
+    "supabase/functions/analysis/database.ts",
+    "supabase/functions/analysis/market.ts",
+    "supabase/functions/analysis/service.ts",
+    "supabase/functions/scanner/market.ts",
+    "supabase/functions/scanner/service.ts",
+    "supabase/functions/feed/service.ts"
+  ]
+}

@@ -1,0 +1,30 @@
+project_id = "wtfscan-public"
+
+[api]
+enabled = true
+schemas = ["public"]
+
+[db]
+major_version = 17
+
+[db.seed]
+enabled = false
+
+[edge_runtime]
+enabled = true
+policy = "per_worker"
+
+[functions.analysis]
+verify_jwt = false
+
+[functions.scanner]
+verify_jwt = false
+
+[functions.feed]
+verify_jwt = false
+
+[functions.early-buyers-worker]
+verify_jwt = false
+
+[functions.holder-intelligence]
+verify_jwt = false

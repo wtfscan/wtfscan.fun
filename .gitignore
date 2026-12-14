@@ -1,0 +1,16 @@
+node_modules/
+.env
+.env.*
+!.env.example
+.wtfscan/
+coverage/
+supabase/.temp/
+supabase/.branches/
+
+dist/
+playwright-report/
+test-results/
+
+supabase/.cache/
+.wrangler/
+.DS_Store
